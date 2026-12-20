@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { guard, jsonFail, jsonOk, readForm } from "@/lib/api";
 import { recomputeStatus } from "@/lib/requisitions";
 import { getSessionUser } from "@/lib/auth";
+import { RequisitionStatus } from "@prisma/client";
 
 /**
  * RequisitionController@status - approve or reject, then deduct the approved
@@ -17,6 +18,11 @@ export async function POST(req: Request) {
   const id = Number(form.id);
   const status = form.status ?? "";
 
+  // `requisitions.status` is a MySQL enum, so only these values are accepted.
+  if (!["pending", "approved", "rejected", "returned", "lost"].includes(status)) {
+    return jsonFail("Invalid status.");
+  }
+
   const requisition = await prisma.requisition.findUnique({
     where: { id },
     include: { items: true },
@@ -25,7 +31,10 @@ export async function POST(req: Request) {
 
   await prisma.requisition.update({
     where: { id },
-    data: { status, approvedBy: session?.name ?? requisition.approvedBy },
+    data: {
+      status: status as RequisitionStatus,
+      approvedBy: session?.name ?? requisition.approvedBy,
+    },
   });
 
   if (status === "approved") {

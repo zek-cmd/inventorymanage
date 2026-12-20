@@ -11,6 +11,25 @@ datasource db {
 // `inventory_system` MySQL database (see inventory_system.sql), so the
 // Next.js app reads and writes the same data the PHP system used.
 
+// enum('pending','approved','rejected','returned','lost') in MySQL
+enum RequisitionStatus {
+  pending
+  approved
+  rejected
+  returned
+  lost
+
+  @@map("requisition_status")
+}
+
+// enum('admin','employee') in MySQL
+enum UserRole {
+  admin
+  employee
+
+  @@map("user_role")
+}
+
 model Inventory {
   id           Int       @id @default(autoincrement())
   item         String    @db.VarChar(200)
@@ -32,7 +51,7 @@ model Requisition {
   note         String?           @db.Text
   dateReturned DateTime?         @map("date_returned") @db.Date
   // enum('pending','approved','rejected','returned','lost') in MySQL
-  status       String?           @default("pending") @db.VarChar(20)
+  status       RequisitionStatus?  @default(pending)
   approvedBy   String?           @map("approved_by") @db.VarChar(100)
   createdAt    DateTime          @default(now()) @map("created_at")
   items        RequisitionItem[]
@@ -82,7 +101,7 @@ model User {
   password  String   @db.VarChar(255)
   name      String   @db.VarChar(100)
   // enum('admin','employee') in MySQL
-  role      String   @default("employee") @db.VarChar(20)
+  role      UserRole @default(employee)
   createdAt DateTime @default(now()) @map("created_at")
 
   @@map("users")

@@ -35,8 +35,19 @@ export default function DashboardAssets({ isAdmin }: { isAdmin: boolean }) {
 
     const addedScripts: HTMLScriptElement[] = [];
 
+    // The original scripts (app.js in particular) start their work on
+    // DOMContentLoaded. In the PHP page that event came from the browser; here
+    // the document is already loaded by the time these files arrive, so the
+    // event has to be fired once by hand after the last script runs.
+    const startDashboard = () => {
+      document.dispatchEvent(new Event("DOMContentLoaded", { bubbles: true }));
+    };
+
     const loadNext = (index: number) => {
-      if (index >= SCRIPTS.length) return;
+      if (index >= SCRIPTS.length) {
+        startDashboard();
+        return;
+      }
       const src = SCRIPTS[index];
       // Sweetalert sits before the modules in the old page order.
       if (index === 0 && !document.querySelector('script[src="/assets/js/sweetalert2.min.js"]')) {

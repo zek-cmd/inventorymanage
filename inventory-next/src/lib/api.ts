@@ -37,16 +37,17 @@ export function guard(adminOnly = false, bare = false) {
   };
 }
 
-/** PHP read $_POST[...] as strings. FormData keeps that shape here. */
+/**
+ * PHP read $_POST[...] as strings. The old dashboard scripts send FormData and
+ * the Next.js screens send JSON, so the content type decides which reader runs.
+ * Reading the body twice is impossible: a failed parse would eat it, so the
+ * header is looked at first instead of trying one format and falling back.
+ */
 export async function readForm(req: Request): Promise<Record<string, string>> {
   const out: Record<string, string> = {};
-  try {
-    const form = await req.formData();
-    form.forEach((value, key) => {
-      out[key] = value === null ? "" : String(value);
-    });
-  } catch {
-    // A JSON body from a fetch call is accepted too, so the API stays usable.
+  const type = (req.headers.get("content-type") || "").toLowerCase();
+
+  if (type.includes("application/json")) {
     try {
       const body = await req.json();
       if (body && typeof body === "object") {
@@ -57,6 +58,16 @@ export async function readForm(req: Request): Promise<Record<string, string>> {
     } catch {
       /* nothing sent */
     }
+    return out;
+  }
+
+  try {
+    const form = await req.formData();
+    form.forEach((value, key) => {
+      out[key] = value === null ? "" : String(value);
+    });
+  } catch {
+    /* nothing sent */
   }
   return out;
 }
