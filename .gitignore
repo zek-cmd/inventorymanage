@@ -21,3 +21,6 @@ php_errors.log
 config/database.local.php
 .env
 .env.*
+
+# Local build tool (downloaded tailwind CLI, ~107MB)
+/bin/

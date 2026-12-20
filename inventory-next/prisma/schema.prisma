@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// These models map exactly onto the tables that already exist in the
+// `inventory_system` MySQL database (see inventory_system.sql), so the
+// Next.js app reads and writes the same data the PHP system used.
+
+model Inventory {
+  id           Int       @id @default(autoincrement())
+  item         String    @db.VarChar(200)
+  quantity     Int       @default(0)
+  dateAdded    DateTime? @map("date_added") @db.Date
+  isConsumable Boolean   @default(false) @map("is_consumable")
+  category     String?   @default("") @db.VarChar(100)
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  @@map("inventory")
+}
+
+model Requisition {
+  id           Int               @id @default(autoincrement())
+  name         String            @db.VarChar(100)
+  date         DateTime          @db.Date
+  department   String            @db.VarChar(100)
+  position     String            @db.VarChar(100)
+  note         String?           @db.Text
+  dateReturned DateTime?         @map("date_returned") @db.Date
+  // enum('pending','approved','rejected','returned','lost') in MySQL
+  status       String?           @default("pending") @db.VarChar(20)
+  approvedBy   String?           @map("approved_by") @db.VarChar(100)
+  createdAt    DateTime          @default(now()) @map("created_at")
+  items        RequisitionItem[]
+
+  @@map("requisitions")
+}
+
+model RequisitionItem {
+  id               Int         @id @default(autoincrement())
+  requisitionId    Int         @map("requisition_id")
+  requisition      Requisition @relation(fields: [requisitionId], references: [id], onDelete: Cascade)
+  item             String      @db.VarChar(200)
+  quantity         Int
+  returnedQuantity Int         @default(0) @map("returned_quantity")
+  quantityLost     Int         @default(0) @map("quantity_lost")
+  dateReceived     DateTime?   @map("date_received") @db.Date
+  isConsumable     Boolean     @default(false) @map("is_consumable")
+  createdAt        DateTime?   @default(now()) @map("created_at")
+
+  @@index([requisitionId])
+  @@map("requisition_items")
+}
+
+model Return {
+  id              Int       @id @default(autoincrement())
+  // Deliberately no relation: `returns.requisition_id` has no foreign key in
+  // MySQL, so return history survives deletion of the parent requisition.
+  requisitionId   Int?      @map("requisition_id")
+  // Snapshot taken when the return is recorded.
+  requestorName   String?   @map("requestor_name") @db.VarChar(100)
+  item            String    @db.VarChar(200)
+  quantityReturned Int      @map("quantity_returned")
+  quantityLost    Int       @default(0) @map("quantity_lost")
+  returnDate      DateTime  @map("return_date") @db.Date
+  checkedBy       String?   @map("checked_by") @db.VarChar(100)
+  remarks         String?   @db.Text
+  createdAt       DateTime  @default(now()) @map("created_at")
+
+  @@index([requisitionId])
+  @@map("returns")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique @db.VarChar(50)
+  // PHP password_hash() output ($2y$); verified by bcryptjs in src/lib/auth.ts
+  password  String   @db.VarChar(255)
+  name      String   @db.VarChar(100)
+  // enum('admin','employee') in MySQL
+  role      String   @default("employee") @db.VarChar(20)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("users")
+}
