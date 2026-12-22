@@ -68,6 +68,15 @@ window.InventoryApp = window.InventoryApp || {};
                 exportInventoryBtn.addEventListener('click', exportHandler);
                 eventHandlers.set('exportInventoryBtn', { element: exportInventoryBtn, type: 'click', handler: exportHandler });
             }
+
+            var generateInventoryReportBtn = document.getElementById('generateInventoryReportBtn');
+            if (generateInventoryReportBtn) {
+                var reportHandler = function() {
+                    showInventoryReportModal();
+                };
+                generateInventoryReportBtn.addEventListener('click', reportHandler);
+                eventHandlers.set('generateInventoryReportBtn', { element: generateInventoryReportBtn, type: 'click', handler: reportHandler });
+            }
         }
 
         // Add sort listeners to table headers
@@ -486,6 +495,74 @@ window.InventoryApp = window.InventoryApp || {};
         app.downloadCSV(csv, 'inventory');
     }
     
+    function showInventoryReportModal() {
+        var categories = [];
+        for (var i = 0; i < inventoryData.length; i++) {
+            var category = (inventoryData[i].category || '').trim() || 'Uncategorized';
+            if (categories.indexOf(category) === -1) {
+                categories.push(category);
+            }
+        }
+        categories.sort();
+        var categoryOptions = '<option value="">All categories</option>';
+        for (var c = 0; c < categories.length; c++) {
+            categoryOptions += '<option value="' + categories[c].replace(/"/g, '&quot;') + '">' + categories[c].replace(/</g, '&lt;') + '</option>';
+        }
+
+        Swal.fire({
+            title: 'Generate Inventory Report',
+            icon: 'question',
+            width: '560px',
+            padding: '1.25rem',
+            heightAuto: false,
+            showCancelButton: true,
+            confirmButtonColor: '#2563eb',
+            cancelButtonColor: '#64748b',
+            confirmButtonText: 'Generate Report',
+            html: '<div style="color:#374151;text-align:left;">' +
+                '<p style="color:#4b5563;font-size:14px;line-height:1.4;margin:0 0 14px;">Choose a category and enter the name of the person who prepared the report.</p>' +
+                '<div style="margin-bottom:14px;">' +
+                '<label for="reportCategory" style="color:#374151;display:block;font-size:14px;font-weight:600;margin-bottom:5px;">Category</label>' +
+                '<select id="reportCategory" class="swal2-select" style="color:#111827;margin:0;width:100%;">' + categoryOptions + '</select></div>' +
+                '<div><label for="reportPreparedBy" style="color:#374151;display:block;font-size:14px;font-weight:600;margin-bottom:5px;">Prepared By</label>' +
+                '<input id="reportPreparedBy" type="text" class="swal2-input" style="color:#111827;margin:0;width:100%;" maxlength="100"></div>' +
+            '</div>',
+            didOpen: function(popup) {
+                prepareCompactSweetAlert(popup);
+            },
+            preConfirm: function() {
+                var category = document.getElementById('reportCategory').value;
+                var preparedBy = document.getElementById('reportPreparedBy').value.trim();
+
+                if (!preparedBy) {
+                    Swal.showValidationMessage('Please enter the Prepared By name.');
+                    return false;
+                }
+                return { category: category, preparedBy: preparedBy };
+            }
+        }).then(function(result) {
+            if (!result.isConfirmed || !result.value) {
+                return;
+            }
+            var params = new URLSearchParams({ prepared_by: result.value.preparedBy });
+            if (result.value.category) {
+                params.set('category', result.value.category);
+            }
+            window.location.href = '/api/inventory/report?' + params.toString();
+        });
+    }
+
+    function prepareCompactSweetAlert(popup) {
+        var htmlContainer = popup.querySelector('.swal2-html-container');
+        popup.style.maxHeight = 'none';
+        popup.style.overflow = 'visible';
+        if (htmlContainer) {
+            htmlContainer.style.maxHeight = 'none';
+            htmlContainer.style.overflow = 'visible';
+            htmlContainer.style.margin = '0.75rem 0 0';
+        }
+    }
+
     app.destroyInventory = function() {
         eventHandlers.forEach(function(config, key) {
             if (config && config.element) {

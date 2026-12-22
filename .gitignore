@@ -1,29 +1,16 @@
-# OS junk
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# Editor / IDE
-.vscode/
-.idea/
-*.sublime-project
-*.sublime-workspace
-
-# Logs and local runtime output
+# Next.js / Node
+node_modules/
+.next/
+out/
 *.log
-error_log
-php_errors.log
+*.tsbuildinfo
 
-# Local backups (empty placeholder folder, not tracked)
-/bak/
-
-# Local-only config overrides (DB credentials, etc.)
-config/database.local.php
+# Secrets - keep .env.example in the repo, never the real .env
 .env
-.env.*
+.env.local
 
-# Local build tool (downloaded tailwind CLI, ~107MB)
-/bin/
+# Prisma client output
+node_modules/.prisma/
 
 # App's own working folder (screenshots, temp files)
 /.hormachuelos/
