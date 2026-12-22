@@ -24,3 +24,6 @@ config/database.local.php
 
 # Local build tool (downloaded tailwind CLI, ~107MB)
 /bin/
+
+# App's own working folder (screenshots, temp files)
+/.hormachuelos/
