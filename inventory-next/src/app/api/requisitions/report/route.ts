@@ -160,7 +160,8 @@ function renderReport(input: {
         .note { width: 31%; }
         .empty { padding: 18px; text-align: center; }
         .prepared-by { font-size: 10.5pt; margin-top: 34px; }
-        .prepared-by strong { display: block; margin-bottom: 6px; }
+        .prepared-by strong { display: block; margin-bottom: 18px; }
+        .prepared-by .name { border-top: 1px solid #111827; display: inline-block; min-width: 2.6in; padding-top: 4px; }
         @media print {
             body { background: #fff; }
             .toolbar { display: none; }
@@ -201,7 +202,7 @@ function renderReport(input: {
 
         <div class="prepared-by">
             <strong>Prepared By:</strong>
-            <span>${escapeHtml(input.preparedBy)}</span>
+            <span class="name">${escapeHtml(input.preparedBy)}</span>
         </div>
     </main>
 </body>
