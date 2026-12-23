@@ -1,10 +1,10 @@
 <!--
   The dashboard shell. Everything inside <main> is loaded from
-  public/dashboard/, so the markup stays readable next to the JavaScript.
+  public/dashboard/, so the markup stays readable next to the TypeScript
+  modules in src/lib/browser that work on it. The dashboard's own styles come
+  with those modules; Sweetalert2's stylesheet is imported by the component
+  that starts them.
 -->
-<!-- @assets:start -->
-<link rel="stylesheet" href="/assets/css/sweetalert2.min.css">
-<!-- @assets:end -->
 
 <div class="flex min-h-screen">
 

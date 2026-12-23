@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3005",
+    "dev": "next dev -H 0.0.0.0 -p 3005",
     "build": "next build --debug",
-    "start": "next start -p 3005",
+    "start": "next start -H 0.0.0.0 -p 3005",
     "lint": "eslint",
     "db:generate": "prisma generate",
     "db:pull": "prisma db pull",
@@ -21,7 +21,8 @@
     "next": "^15.5.29",
     "prisma": "^6.16.3",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "sweetalert2": "^11.26.28"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

@@ -34,12 +34,14 @@ them - the database is the one already in use.
 | Date and row shaping | `src/lib/shape.ts` |
 | Dashboard shell assembly | `src/lib/dashboard.ts` + `public/dashboard/*.html` |
 | Screens (login, dashboard) | `src/app/page.tsx`, `src/app/dashboard/page.tsx` |
-| Front-end JavaScript and CSS | `public/assets/js/**`, `public/assets/css/**` |
+| Dashboard behaviour (in the browser) | `src/lib/browser/**` |
+| Page CSS | `src/app/globals.css` |
 
 The dashboard HTML keeps its original markup and ids. `src/lib/dashboard.ts`
 stitches the pieces together and drops the admin-only blocks (marked
-`@admin:start` / `@admin:end`) for an employee login. The dashboard scripts in
-`public/assets/js` then run as before.
+`@admin:start` / `@admin:end`) for an employee login. The dashboard behaviour
+lives in `src/lib/browser`, written in TypeScript: the modules register their
+functions on `window.InventoryApp` and are started by `src/lib/browser/app.ts`.
 
 ## Features
 

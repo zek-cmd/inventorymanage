@@ -1,9 +1,8 @@
 @import "tailwindcss";
 
-/* Tailwind reads every place a class name can appear: the React screens in
-   src/ and the dashboard HTML/JS in public/. */
+/* Tailwind reads every place a class name can appear: the React screens and
+   browser modules in src/, and the dashboard HTML in public/. */
 @source "../src/**/*.{ts,tsx}";
-@source "../public/assets/js/**/*.js";
 @source "../public/dashboard/**/*.html";
 
 /* Dark mode is driven by the .dark class on <html>, set from the browser's
