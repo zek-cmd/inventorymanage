@@ -14,8 +14,9 @@ const navigationClickHandlers = new Map<HTMLElement, NavHandler>();
 let navLinks: NodeListOf<Element> | null = null;
 let mobileMenuBtn: HTMLElement | null = null;
 let mobileMenu: HTMLElement | null = null;
+let logoutHandlers: { element: HTMLElement; handler: EventListener }[] = [];
 
-const ACTIVE_CLASSES = ["bg-blue-50", "dark:bg-blue-900/20", "text-blue-700", "dark:text-blue-300"];
+const ACTIVE_CLASSES = ["bg-gray-100", "dark:bg-gray-800", "text-gray-900", "dark:text-white"];
 const INACTIVE_CLASSES = [
   "text-gray-600",
   "dark:text-gray-400",
@@ -72,7 +73,7 @@ function destroyNavigation(): void {
   });
 
   navigationClickHandlers.clear();
-
+  logoutHandlers = [];
   navLinks = null;
   mobileMenuBtn = null;
   mobileMenu = null;
@@ -94,6 +95,18 @@ function initNavigation(): void {
   }
 
   navLinks = document.querySelectorAll(".nav-link");
+
+  // Logout buttons (sidebar + mobile header) end the session on the server, so
+  // there is no /logout file to link to.
+  const logoutButtons = document.querySelectorAll<HTMLElement>("[data-action='logout']");
+  logoutButtons.forEach((button) => {
+    const logoutHandler: EventListener = (event) => {
+      event.preventDefault();
+      window.location.href = "/logout";
+    };
+    button.addEventListener("click", logoutHandler);
+    logoutHandlers.push({ element: button, handler: logoutHandler });
+  });
 
   const currentLink = document.querySelector(".nav-link.is-active") || navLinks[0];
   if (currentLink) {

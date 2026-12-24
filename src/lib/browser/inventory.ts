@@ -28,6 +28,7 @@ interface InventoryEventHandler {
 interface InventoryReportValues {
   category: string;
   preparedBy: string;
+  includeOutOfStock: boolean;
 }
 
 const app = getApp();
@@ -224,7 +225,7 @@ function renderInventory(isAdmin: boolean): void {
       const typeClass =
         item.is_consumable == 1
           ? "bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300"
-          : "bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300";
+          : "bg-gray-50 text-gray-700 dark:bg-gray-900/30 dark:text-gray-300";
       const typeLabel = item.is_consumable == 1 ? "Consumable" : "Returnable";
 
       // Quantity of 0 (or less, which can happen if a requisition was approved
@@ -528,6 +529,9 @@ function showInventoryReportModal(): void {
       "</option>";
   }
 
+  // Read once: the markup carries inline colours, so they come from the theme.
+  const c = app.dialogColors();
+
   swal
     .fire<InventoryReportValues>({
       title: "Generate Inventory Report",
@@ -536,22 +540,51 @@ function showInventoryReportModal(): void {
       padding: "1.25rem",
       heightAuto: false,
       showCancelButton: true,
-      confirmButtonColor: "#2563eb",
-      cancelButtonColor: "#64748b",
+      confirmButtonColor: app.themedColor("#262626", "#404040"),
+      cancelButtonColor: app.themedColor("#737373", "#525252"),
       confirmButtonText: "Generate Report",
       html:
-        '<div style="color:#374151;text-align:left;">' +
-        '<p style="color:#4b5563;font-size:14px;line-height:1.4;margin:0 0 14px;">Choose a category and enter the name of the person who prepared the report.</p>' +
+        '<div style="color:' +
+        c.body +
+        ';text-align:left;">' +
+        '<p style="color:' +
+        c.muted +
+        ';font-size:14px;line-height:1.4;margin:0 0 14px;">Choose a category and enter the name of the person who prepared the report.</p>' +
         '<div style="margin-bottom:14px;">' +
-        '<label for="reportCategory" style="color:#374151;display:block;font-size:14px;font-weight:600;margin-bottom:5px;">Category</label>' +
-        '<select id="reportCategory" class="swal2-select" style="color:#111827;margin:0;width:100%;">' +
+        '<label for="reportCategory" style="color:' +
+        c.body +
+        ';display:block;font-size:14px;font-weight:600;margin-bottom:5px;">Category</label>' +
+        '<select id="reportCategory" class="swal2-select" style="color:' +
+        c.field +
+        ';margin:0;width:100%;">' +
         categoryOptions +
         "</select></div>" +
-        '<div><label for="reportPreparedBy" style="color:#374151;display:block;font-size:14px;font-weight:600;margin-bottom:5px;">Prepared By</label>' +
-        '<input id="reportPreparedBy" type="text" class="swal2-input" style="color:#111827;margin:0;width:100%;" maxlength="100"></div>' +
+        '<div><label for="reportPreparedBy" style="color:' +
+        c.body +
+        ';display:block;font-size:14px;font-weight:600;margin-bottom:5px;">Prepared By</label>' +
+        '<input id="reportPreparedBy" type="text" class="swal2-input" style="color:' +
+        c.field +
+        ';margin:0;width:100%;" maxlength="100"></div>' +
+        '<div style="margin-top:14px;">' +
+        '<label for="reportIncludeOutOfStock" style="color:' +
+        c.body +
+        ';display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;">' +
+        '<input id="reportIncludeOutOfStock" type="checkbox" style="width:16px;height:16px;margin:0;cursor:pointer;">' +
+        '<span>Include items that are Out of Stock</span>' +
+        "</label>" +
+        '<p style="color:' +
+        c.hint +
+        ';font-size:12.5px;line-height:1.35;margin:4px 0 0 24px;">When unchecked, only items with a quantity above 0 appear on the report.</p>' +
+        "</div>" +
         "</div>",
       didOpen: (popup) => {
         prepareCompactSweetAlert(popup);
+        const checkbox = document.getElementById(
+          "reportIncludeOutOfStock",
+        ) as HTMLInputElement | null;
+        if (checkbox) {
+          checkbox.checked = false;
+        }
       },
       preConfirm: () => {
         const categorySelect = document.getElementById(
@@ -560,14 +593,18 @@ function showInventoryReportModal(): void {
         const preparedByInput = document.getElementById(
           "reportPreparedBy",
         ) as HTMLInputElement | null;
+        const outOfStockInput = document.getElementById(
+          "reportIncludeOutOfStock",
+        ) as HTMLInputElement | null;
         const category = categorySelect ? categorySelect.value : "";
         const preparedBy = preparedByInput ? preparedByInput.value.trim() : "";
+        const includeOutOfStock = outOfStockInput ? outOfStockInput.checked : false;
 
         if (!preparedBy) {
           swal.showValidationMessage("Please enter the Prepared By name.");
           return false;
         }
-        return { category, preparedBy };
+        return { category, preparedBy, includeOutOfStock };
       },
     })
     .then((result) => {
@@ -577,6 +614,9 @@ function showInventoryReportModal(): void {
       const params = new URLSearchParams({ prepared_by: result.value.preparedBy });
       if (result.value.category) {
         params.set("category", result.value.category);
+      }
+      if (result.value.includeOutOfStock) {
+        params.set("include_out_of_stock", "1");
       }
       window.location.href = "/api/inventory/report?" + params.toString();
     });

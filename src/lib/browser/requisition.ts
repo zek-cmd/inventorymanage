@@ -254,7 +254,7 @@ const ITEM_ROW_HTML =
   '<div class="item-row flex flex-col xs:flex-row gap-2 items-stretch xs:items-start bg-gray-50 dark:bg-gray-800 rounded-lg p-2 xs:p-3">' +
   '<div class="flex-1">' +
   '<div class="relative">' +
-  '<input type="text" placeholder="Search item..." class="item-search w-full px-3 py-1.5 xs:py-2 pr-8 text-xs xs:text-sm border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-700 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all" autocomplete="off" required>' +
+  '<input type="text" placeholder="Search item..." class="item-search w-full px-3 py-1.5 xs:py-2 pr-8 text-xs xs:text-sm border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-700 focus:ring-2 focus:ring-gray-500/20 focus:border-gray-500 outline-none transition-all" autocomplete="off" required>' +
   '<input type="hidden" class="item-value" value="">' +
   '<input type="hidden" class="item-consumable" value="0">' +
   '<svg class="absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>' +
@@ -263,7 +263,7 @@ const ITEM_ROW_HTML =
   "</div>" +
   '<div class="flex gap-2">' +
   '<div class="w-20 xs:w-24">' +
-  '<input type="number" min="1" placeholder="Qty" class="item-quantity w-full px-2 xs:px-3 py-1.5 xs:py-2 text-xs xs:text-sm border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-700 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all" required>' +
+  '<input type="number" min="1" placeholder="Qty" class="item-quantity w-full px-2 xs:px-3 py-1.5 xs:py-2 text-xs xs:text-sm border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-700 focus:ring-2 focus:ring-gray-500/20 focus:border-gray-500 outline-none transition-all" required>' +
   "</div>" +
   '<button type="button" class="remove-item p-1.5 xs:p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-all cursor-pointer flex-shrink-0" title="Remove">' +
   '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>' +
@@ -274,7 +274,7 @@ const ITEM_ROW_RESET_HTML =
   '<div class="item-row flex flex-col xs:flex-row gap-2 items-stretch xs:items-start bg-gray-50 dark:bg-gray-800 rounded-lg p-2 xs:p-3">' +
   '<div class="flex-1">' +
   '<div class="relative">' +
-  '<input type="text" placeholder="Search item..." class="item-search w-full px-3 py-1.5 xs:py-2 pr-8 text-xs xs:text-sm border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-700 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all" autocomplete="off" required>' +
+  '<input type="text" placeholder="Search item..." class="item-search w-full px-3 py-1.5 xs:py-2 pr-8 text-xs xs:text-sm border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-700 focus:ring-2 focus:ring-gray-500/20 focus:border-gray-500 outline-none transition-all" autocomplete="off" required>' +
   '<input type="hidden" class="item-value" value="">' +
   '<input type="hidden" class="item-consumable" value="0">' +
   '<svg class="absolute right-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>' +
@@ -283,7 +283,7 @@ const ITEM_ROW_RESET_HTML =
   "</div>" +
   '<div class="flex gap-2">' +
   '<div class="w-20 xs:w-24">' +
-  '<input type="number" min="1" placeholder="Qty" class="item-quantity w-full px-2 xs:px-3 py-1.5 xs:py-2 text-xs xs:text-sm border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-700 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all" required>' +
+  '<input type="number" min="1" placeholder="Qty" class="item-quantity w-full px-2 xs:px-3 py-1.5 xs:py-2 text-xs xs:text-sm border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-700 focus:ring-2 focus:ring-gray-500/20 focus:border-gray-500 outline-none transition-all" required>' +
   "</div>" +
   '<button type="button" class="remove-item p-1.5 xs:p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-all cursor-pointer flex-shrink-0" title="Remove">' +
   '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>' +
@@ -565,7 +565,7 @@ function renderItemToggles(req: RequisitionRecord): string {
     } else {
       const badgeClass = isConsumable
         ? "bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300"
-        : "bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300";
+        : "bg-gray-50 text-gray-700 dark:bg-gray-900/30 dark:text-gray-300";
       html +=
         '<span class="px-2 py-0.5 rounded-full text-xs font-medium ' +
         badgeClass +
@@ -660,11 +660,11 @@ function renderRequisitionDetails(): void {
 
   html +=
     '<div class="mb-5"><label class="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">General note</label>' +
-    '<textarea maxlength="2000" rows="3" class="detail-general-note w-full px-3 py-2 text-sm border border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-800 outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">' +
+    '<textarea maxlength="2000" rows="3" class="detail-general-note w-full px-3 py-2 text-sm border border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-800 outline-none focus:ring-2 focus:ring-gray-500/20 focus:border-gray-500">' +
     app.escapeHtml(req.note || "") +
     "</textarea>" +
     '<div class="flex items-center justify-between mt-2"><span class="detail-general-note-status text-xs text-gray-500" aria-live="polite"></span>' +
-    '<button type="button" class="save-general-note px-3 py-1.5 text-xs font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg">Save note</button></div></div>';
+    '<button type="button" class="save-general-note px-3 py-1.5 text-xs font-medium text-white bg-gray-600 hover:bg-gray-700 rounded-lg">Save note</button></div></div>';
 
   if (req.status === "pending") {
     html +=
@@ -677,7 +677,7 @@ function renderRequisitionDetails(): void {
   for (let i = 0; i < (req.items || []).length; i++) {
     const item = req.items![i];
     const isConsumable = parseInt(String(item.is_consumable)) === 1;
-    const toggleClass = isConsumable ? "bg-amber-500" : "bg-blue-500";
+    const toggleClass = isConsumable ? "bg-amber-500" : "bg-gray-500";
     const knobClass = isConsumable ? "translate-x-5" : "translate-x-0";
     const resolved =
       (parseInt(String(item.returned_quantity)) || 0) +
@@ -909,7 +909,7 @@ function renderRequisitions(): void {
         statusClass = "bg-red-50 text-red-700 dark:bg-red-900/30 dark:text-red-300";
       else if (req.status === "returned")
         statusClass =
-          "bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300";
+          "bg-gray-50 text-gray-700 dark:bg-gray-900/30 dark:text-gray-300";
       else if (req.status === "lost")
         statusClass = "bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300";
 
@@ -922,7 +922,7 @@ function renderRequisitions(): void {
 
       const isSelected = !!selectedRequisitionIds[req.id];
       tr.innerHTML =
-        '<td class="px-2 py-3 text-center"><input type="checkbox" class="requisition-select-checkbox h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 cursor-pointer" value="' +
+        '<td class="px-2 py-3 text-center"><input type="checkbox" class="requisition-select-checkbox h-4 w-4 rounded border-gray-300 text-gray-600 focus:ring-gray-500 cursor-pointer" value="' +
         app.escapeHtml(req.id) +
         '" ' +
         (isSelected ? "checked" : "") +
@@ -1208,10 +1208,17 @@ function showRequisitionReportModal(): void {
   const selectedIds = Object.keys(selectedRequisitionIds);
   const selectedOption =
     selectedIds.length > 0
-      ? '<label style="color:#374151;cursor:pointer;font-size:14px;"><input type="radio" name="reportSource" value="selected"> Selected requisitions (' +
+      ? '<label style="color:' +
+        app.dialogColors().body +
+        ';cursor:pointer;font-size:14px;"><input type="radio" name="reportSource" value="selected"> Selected requisitions (' +
         selectedIds.length +
         ")</label>"
-      : '<p style="color:#6b7280;font-size:13px;line-height:1.35;margin:0;">Select requisitions from the history table to enable selected-record reporting.</p>';
+      : '<p style="color:' +
+        app.dialogColors().hint +
+        ';font-size:13px;line-height:1.35;margin:0;">Select requisitions from the history table to enable selected-record reporting.</p>';
+
+  // Read once: the markup carries inline colours, so they come from the theme.
+  const colors = app.dialogColors();
 
   swal
     .fire<RequisitionReportValues>({
@@ -1221,31 +1228,49 @@ function showRequisitionReportModal(): void {
       padding: "1.25rem",
       heightAuto: false,
       showCancelButton: true,
-      confirmButtonColor: "#2563eb",
-      cancelButtonColor: "#64748b",
+      confirmButtonColor: app.themedColor("#262626", "#404040"),
+      cancelButtonColor: app.themedColor("#737373", "#525252"),
       confirmButtonText: "Generate Report",
       html:
-        '<div style="color:#374151;text-align:left;">' +
-        '<p style="color:#4b5563;font-size:14px;line-height:1.4;margin:0 0 14px;">Choose the report source and enter the name of the person who prepared the report.</p>' +
+        '<div style="color:' +
+        colors.body +
+        ';text-align:left;">' +
+        '<p style="color:' +
+        colors.muted +
+        ';font-size:14px;line-height:1.4;margin:0 0 14px;">Choose the report source and enter the name of the person who prepared the report.</p>' +
         '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">' +
-        '<label style="color:#374151;cursor:pointer;font-size:14px;"><input type="radio" name="reportSource" value="date" checked> Date range</label>' +
+        '<label style="color:' +
+        colors.body +
+        ';cursor:pointer;font-size:14px;"><input type="radio" name="reportSource" value="date" checked> Date range</label>' +
         selectedOption +
         "</div>" +
         '<div id="reportDateRange" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">' +
-        '<div><label for="reportFromDate" style="color:#374151;display:block;font-size:14px;font-weight:600;margin-bottom:5px;">From date</label>' +
+        '<div><label for="reportFromDate" style="color:' +
+        colors.body +
+        ';display:block;font-size:14px;font-weight:600;margin-bottom:5px;">From date</label>' +
         '<input id="reportFromDate" type="date" value="' +
         firstDay +
         '" max="' +
         today +
-        '" class="swal2-input" style="color:#111827;margin:0;width:100%;"></div>' +
-        '<div><label for="reportToDate" style="color:#374151;display:block;font-size:14px;font-weight:600;margin-bottom:5px;">To date</label>' +
+        '" class="swal2-input" style="color:' +
+        colors.field +
+        ';margin:0;width:100%;"></div>' +
+        '<div><label for="reportToDate" style="color:' +
+        colors.body +
+        ';display:block;font-size:14px;font-weight:600;margin-bottom:5px;">To date</label>' +
         '<input id="reportToDate" type="date" value="' +
         today +
         '" max="' +
         today +
-        '" class="swal2-input" style="color:#111827;margin:0;width:100%;"></div></div>' +
-        '<div><label for="reportPreparedBy" style="color:#374151;display:block;font-size:14px;font-weight:600;margin-bottom:5px;">Prepared By</label>' +
-        '<input id="reportPreparedBy" type="text" class="swal2-input" style="color:#111827;margin:0;width:100%;" maxlength="100"></div>' +
+        '" class="swal2-input" style="color:' +
+        colors.field +
+        ';margin:0;width:100%;"></div></div>' +
+        '<div><label for="reportPreparedBy" style="color:' +
+        colors.body +
+        ';display:block;font-size:14px;font-weight:600;margin-bottom:5px;">Prepared By</label>' +
+        '<input id="reportPreparedBy" type="text" class="swal2-input" style="color:' +
+        colors.field +
+        ';margin:0;width:100%;" maxlength="100"></div>' +
         "</div>",
       didOpen: (popup) => {
         prepareCompactSweetAlert(popup);
@@ -1331,6 +1356,8 @@ function prepareCompactSweetAlert(popup: HTMLElement): void {
 }
 
 function clearRequisitions(): void {
+  // Read once: the markup carries inline colours, so they come from the theme.
+  const colors = app.dialogColors();
   swal
     .fire<string>({
       title: "Clear Requisition History?",
@@ -1341,12 +1368,20 @@ function clearRequisitions(): void {
       showCancelButton: true,
       confirmButtonText: "Clear Selected",
       confirmButtonColor: "#ef4444",
-      cancelButtonColor: "#64748b",
+      cancelButtonColor: app.themedColor("#737373", "#525252"),
       html:
-        '<div style="color:#374151;text-align:left;">' +
-        '<p style="color:#4b5563;font-size:14px;line-height:1.4;margin:0 0 14px;">Select which type of records to clear. This cannot be undone.</p>' +
-        '<label for="clearTypeSelect" style="color:#374151;display:block;font-size:14px;font-weight:600;margin-bottom:5px;">Requisition type</label>' +
-        '<select id="clearTypeSelect" class="swal2-select" style="color:#111827;margin:0;width:100%;">' +
+        '<div style="color:' +
+        colors.body +
+        ';text-align:left;">' +
+        '<p style="color:' +
+        colors.muted +
+        ';font-size:14px;line-height:1.4;margin:0 0 14px;">Select which type of records to clear. This cannot be undone.</p>' +
+        '<label for="clearTypeSelect" style="color:' +
+        colors.body +
+        ';display:block;font-size:14px;font-weight:600;margin-bottom:5px;">Requisition type</label>' +
+        '<select id="clearTypeSelect" class="swal2-select" style="color:' +
+        colors.field +
+        ';margin:0;width:100%;">' +
         '<option value="">Select type...</option>' +
         '<option value="returned">Returned</option>' +
         '<option value="consumed">Consumed</option>' +

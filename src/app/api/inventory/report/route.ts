@@ -16,6 +16,8 @@ export async function GET(req: Request) {
   const params = new URL(req.url).searchParams;
   const categoryFilter = (params.get("category") ?? "").trim();
   const preparedBy = (params.get("prepared_by") ?? "").trim();
+  // Out-of-stock rows (quantity 0) are left out unless this is ticked.
+  const includeOutOfStock = params.get("include_out_of_stock") === "1";
 
   if (preparedBy === "" || preparedBy.length > 100) {
     return errorPage("Please provide a valid Prepared By name.");
@@ -27,7 +29,7 @@ export async function GET(req: Request) {
 
   const groups = new Map<string, { item: string; quantity: number }[]>();
   for (const row of rows) {
-    if (row.quantity <= 0) continue;
+    if (row.quantity <= 0 && !includeOutOfStock) continue;
     const category = (row.category ?? "").trim() || "Uncategorized";
     if (categoryFilter !== "" && category !== categoryFilter) continue;
     const list = groups.get(category) ?? [];
@@ -44,7 +46,7 @@ export async function GET(req: Request) {
     }));
 
   return new NextResponse(
-    renderReport({ categories, categoryFilter, preparedBy }),
+    renderReport({ categories, categoryFilter, preparedBy, includeOutOfStock }),
     { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } }
   );
 }
@@ -55,6 +57,11 @@ function escapeHtml(value: unknown) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+/** "Out of Stock" instead of a bare 0 on the printed report. */
+function quantityLabel(quantity: number) {
+  return quantity > 0 ? String(quantity) : "Out of Stock";
 }
 
 function errorPage(message: string) {
@@ -73,11 +80,13 @@ function renderReport(input: {
   categories: { category: string; items: { item: string; quantity: number }[]; totalQuantity: number }[];
   categoryFilter: string;
   preparedBy: string;
+  includeOutOfStock: boolean;
 }) {
   const rangeLine =
-    input.categoryFilter === ""
+    (input.categoryFilter === ""
       ? "All categories"
-      : `Category: ${escapeHtml(input.categoryFilter)}`;
+      : `Category: ${escapeHtml(input.categoryFilter)}`) +
+    (input.includeOutOfStock ? " (including out-of-stock items)" : "");
 
   const body =
     input.categories.length === 0
@@ -87,7 +96,7 @@ function renderReport(input: {
             const items = group.items
               .map(
                 (entry) =>
-                  `<div class="item-line">${escapeHtml(entry.item)} (${entry.quantity})</div>`
+                  `<div class="item-line">${escapeHtml(entry.item)} (${quantityLabel(entry.quantity)})</div>`
               )
               .join("");
             return (

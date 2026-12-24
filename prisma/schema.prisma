@@ -52,6 +52,9 @@ model Requisition {
   // enum('pending','approved','rejected','returned','lost') in MySQL
   status       RequisitionStatus?  @default(pending)
   approvedBy   String?           @map("approved_by") @db.VarChar(100)
+  // Stored, not derived: set by recomputeStatus() in src/lib/requisitions.ts
+  // when every line item is consumable and nothing came back or was lost.
+  isConsumed   Boolean           @default(false) @map("is_consumed")
   createdAt    DateTime          @default(now()) @map("created_at")
   items        RequisitionItem[]
 

@@ -93,6 +93,7 @@ CREATE TABLE `requisitions` (
   `department` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `position` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
   `note` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci,
+  `is_consumed` tinyint(1) NOT NULL DEFAULT 0,
   `date_returned` date DEFAULT NULL,
   `status` enum('pending','approved','rejected','returned','lost') COLLATE utf8mb4_general_ci DEFAULT 'pending',
   `approved_by` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,

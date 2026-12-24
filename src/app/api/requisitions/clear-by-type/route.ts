@@ -48,19 +48,7 @@ async function clearReturned() {
   await prisma.requisition.deleteMany({ where: { id: { in: ids } } });
 }
 
-/** No returnable items at all, and nothing returned or lost. */
+/** Clear every requisition MySQL has already marked as consumed. */
 async function clearConsumed() {
-  const rows = await prisma.requisition.findMany({ include: { items: true } });
-
-  const ids = rows
-    .filter((row) => {
-      const returnable = row.items.filter((item) => !item.isConsumable).length;
-      const returned = row.items.reduce((sum, item) => sum + item.returnedQuantity, 0);
-      const lost = row.items.reduce((sum, item) => sum + item.quantityLost, 0);
-      return returnable === 0 && returned === 0 && lost === 0;
-    })
-    .map((row) => row.id);
-
-  if (ids.length === 0) return;
-  await prisma.requisition.deleteMany({ where: { id: { in: ids } } });
+  await prisma.requisition.deleteMany({ where: { isConsumed: true } });
 }

@@ -24,8 +24,18 @@ export default function LoginPage() {
       })
       .catch(() => {});
 
+    // The dashboard remembers the user's choice as "inventory-theme"; the
+    // login screen honours it too, so signing out does not flip the theme.
+    let saved: string | null = null;
+    try {
+      saved = window.localStorage.getItem("inventory-theme");
+    } catch {
+      saved = null;
+    }
+
     const query = window.matchMedia("(prefers-color-scheme: dark)");
-    const apply = (isDark: boolean) => {
+    const apply = (osIsDark: boolean) => {
+      const isDark = saved === "dark" ? true : saved === "light" ? false : osIsDark;
       document.documentElement.classList.toggle("dark", isDark);
     };
     apply(query.matches);
@@ -63,7 +73,7 @@ export default function LoginPage() {
     <div className="bg-gray-50 dark:bg-gray-950 min-h-screen flex items-center justify-center p-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
-          <div className="w-14 h-14 bg-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-blue-600/20">
+          <div className="w-14 h-14 bg-gray-800 dark:bg-gray-700 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg shadow-black/20">
             <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
             </svg>
@@ -94,7 +104,7 @@ export default function LoginPage() {
                   name="username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="w-full pl-10 pr-3 py-2.5 border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-800 text-sm text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all"
+                  className="w-full pl-10 pr-3 py-2.5 border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-800 text-sm text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-gray-500/20 focus:border-gray-500 outline-none transition-all"
                   placeholder="Enter username"
                   required
                   autoFocus
@@ -113,7 +123,7 @@ export default function LoginPage() {
                   name="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-10 pr-3 py-2.5 border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-800 text-sm text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all"
+                  className="w-full pl-10 pr-3 py-2.5 border border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50 dark:bg-gray-800 text-sm text-gray-900 dark:text-gray-100 focus:ring-2 focus:ring-gray-500/20 focus:border-gray-500 outline-none transition-all"
                   placeholder="Enter password"
                   required
                 />
@@ -122,7 +132,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={busy}
-              className="w-full py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-all cursor-pointer shadow-sm shadow-blue-600/20 flex items-center justify-center gap-2 disabled:opacity-60"
+              className="w-full py-2.5 text-sm font-medium text-white bg-gray-900 hover:bg-gray-800 dark:bg-gray-700 dark:hover:bg-gray-600 rounded-xl transition-all cursor-pointer shadow-sm shadow-black/20 flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {busy ? "Signing in..." : "Sign In"}
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

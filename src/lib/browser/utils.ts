@@ -88,7 +88,7 @@ function renderPagination(
     const pageClassName =
       "px-3 py-1.5 text-sm rounded-lg transition-all cursor-pointer " +
       (isActive
-        ? "bg-blue-600 text-white shadow-sm"
+        ? "bg-gray-600 text-white shadow-sm"
         : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800");
     addButton(String(page), pageClassName, false, (event) => {
       event.preventDefault();
@@ -192,7 +192,7 @@ function confirmDialog(
     icon,
     showCancelButton: true,
     confirmButtonColor: confirmColor,
-    cancelButtonColor: "#3085d6",
+    cancelButtonColor: isDarkMode() ? "#525252" : "#a3a3a3",
     confirmButtonText: confirmText,
   };
 
@@ -217,6 +217,36 @@ function escapeHtml(text: unknown): string {
   return div.innerHTML;
 }
 
+/**
+ * True while dark mode is on. Dialogs styled by class need nothing extra, the
+ * .dark rules in globals.css recolour them; dialogs whose markup carries
+ * inline colours use this to pick a matching set, because an inline style
+ * beats the stylesheet.
+ */
+function isDarkMode(): boolean {
+  return document.documentElement.classList.contains("dark");
+}
+
+/** The chosen colour in dark mode, the other one in light mode. */
+function themedColor(lightColor: string, darkColor: string): string {
+  return isDarkMode() ? darkColor : lightColor;
+}
+
+/**
+ * Body, muted and hint text plus field text for a dialog with inline colours:
+ * black and gray in light mode, gray on black in dark mode.
+ */
+function dialogColors(): {
+  body: string;
+  muted: string;
+  hint: string;
+  field: string;
+} {
+  return isDarkMode()
+    ? { body: "#e5e5e5", muted: "#d4d4d4", hint: "#a3a3a3", field: "#f5f5f5" }
+    : { body: "#262626", muted: "#525252", hint: "#737373", field: "#171717" };
+}
+
 register({
   renderPagination,
   cleanAllPagination,
@@ -225,6 +255,9 @@ register({
   showAlert,
   confirmDialog,
   escapeHtml,
+  isDarkMode,
+  themedColor,
+  dialogColors,
 });
 
 export { getApp };

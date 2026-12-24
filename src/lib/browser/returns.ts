@@ -531,7 +531,7 @@ function loadReturnItems(requisitionId: string): void {
             "Lost: " +
             (item.quantity_lost || 0) +
             " | " +
-            '<span class="font-medium text-blue-600 dark:text-blue-400">Remaining: ' +
+            '<span class="font-medium text-gray-600 dark:text-gray-400">Remaining: ' +
             remaining +
             "</span>" +
             "</div>" +
@@ -550,13 +550,13 @@ function loadReturnItems(requisitionId: string): void {
             '<label class="block text-xs text-gray-500 dark:text-gray-400 mb-0.5">Returned</label>' +
             '<input type="number" min="0" max="' +
             remaining +
-            '" value="0" class="return-qty w-20 xs:w-24 px-2 xs:px-3 py-1.5 xs:py-2 text-xs xs:text-sm border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-700 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all">' +
+            '" value="0" class="return-qty w-20 xs:w-24 px-2 xs:px-3 py-1.5 xs:py-2 text-xs xs:text-sm border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-700 focus:ring-2 focus:ring-gray-500/20 focus:border-gray-500 outline-none transition-all">' +
             "</div>" +
             "<div>" +
             '<label class="block text-xs text-gray-500 dark:text-gray-400 mb-0.5">Lost</label>' +
             '<input type="number" min="0" max="' +
             remaining +
-            '" value="0" class="return-qty-lost w-20 xs:w-24 px-2 xs:px-3 py-1.5 xs:py-2 text-xs xs:text-sm border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-700 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all">' +
+            '" value="0" class="return-qty-lost w-20 xs:w-24 px-2 xs:px-3 py-1.5 xs:py-2 text-xs xs:text-sm border border-gray-200 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-700 focus:ring-2 focus:ring-gray-500/20 focus:border-gray-500 outline-none transition-all">' +
             "</div>" +
             "</div>";
 
@@ -800,7 +800,7 @@ function renderReturns(): void {
       const returnStatusClass =
         returnStatus === "lost"
           ? "bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300"
-          : "bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300";
+          : "bg-gray-50 text-gray-700 dark:bg-gray-900/30 dark:text-gray-300";
       const tr = document.createElement("tr");
       tr.className =
         "hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors cursor-pointer";

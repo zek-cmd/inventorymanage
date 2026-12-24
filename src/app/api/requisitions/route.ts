@@ -5,6 +5,7 @@ import {
   shapeRequisition,
   shapeRequisitionItem,
   statusLabel,
+  toFlag,
 } from "@/lib/shape";
 
 /**
@@ -26,20 +27,12 @@ export async function GET() {
       ...shapeRequisition(row),
       items,
       item_summary: itemSummary(items),
-      is_consumed: isConsumed(row.items),
+      // Stored in MySQL and kept in step by recomputeStatus() whenever an
+      // item, a return or an approval changes the requisition.
+      is_consumed: toFlag(row.isConsumed),
       status_label: statusLabel(row.status),
     };
   });
 
   return jsonData(data);
-}
-
-/** All items consumable and nothing returned or lost. */
-function isConsumed(items: { isConsumable: boolean; returnedQuantity: number; quantityLost: number }[]) {
-  if (items.length === 0) return false;
-  const allConsumable = items.every((item) => item.isConsumable);
-  const nothingReturned = items.every(
-    (item) => item.returnedQuantity === 0 && item.quantityLost === 0
-  );
-  return allConsumable && nothingReturned;
 }

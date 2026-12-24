@@ -34,7 +34,7 @@ export async function POST(req: Request) {
     return jsonFail("Please add at least one item.");
   }
 
-  await prisma.requisition.create({
+  const created = await prisma.requisition.create({
     data: {
       name,
       date: parsedDate,
@@ -51,6 +51,12 @@ export async function POST(req: Request) {
       },
     },
   });
+
+  // A requisition that is entirely consumable counts as consumed straight away;
+  // recomputeStatus() writes that flag (and keeps the status rules in charge).
+  if (items.every((item) => item.is_consumable == 1)) {
+    await recomputeStatus(prisma, created.id);
+  }
 
   return jsonOk();
 }

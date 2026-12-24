@@ -57,6 +57,9 @@ export interface InventoryAppApi {
     preConfirmFn?: AlertPreConfirm,
   ): Promise<AlertResult>;
   escapeHtml(text: unknown): string;
+  isDarkMode(): boolean;
+  themedColor(lightColor: string, darkColor: string): string;
+  dialogColors(): { body: string; muted: string; hint: string; field: string };
 
   // theme
   initTheme(): void;
